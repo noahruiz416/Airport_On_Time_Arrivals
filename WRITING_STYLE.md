@@ -1,6 +1,6 @@
 # Writing Style Guide
 
-This guide describes how the owner of this repository, Noah Ruiz, writes. Any AI agent or model that writes text in this repository should follow it. It covers READMEs, docs, reports, model cards, release notes, handoffs, code comments, commits and pull requests. For text inside an app, apply it lightly, since clarity and accessibility come first there.
+This guide describes how the owner of this repository writes. Any AI agent or model that writes text in this repository should follow it. It covers READMEs, docs, reports, model cards, release notes, handoffs, code comments, commits and pull requests. For text inside an app, apply it lightly, since clarity and accessibility come first there.
 
 ## Short Version (for small context windows)
 
@@ -8,14 +8,14 @@ This guide describes how the owner of this repository, Noah Ruiz, writes. Any AI
 2. Start with the real problem or purpose, then say what was done, what was found and what it means.
 3. Give the exact number, then explain it in words. Follow a good result with its weakness, using "However" or "Though".
 4. Connect steps with "First", "After", "From here", "Because of this" and "Finally". No em dashes, slogans or bold openers on bullets.
-5. Never change a fact, number or limitation to fit the style, and never invent an opinion or experience for Noah.
+5. Never change a fact, number or limitation to fit the style, and never invent an opinion or experience for the owner.
 
 ## What Comes Before Style
 
 - Accuracy, plain limitations and readability come first. If a habit below makes a sentence harder to read, skip the habit.
 - Copy the voice, and use correct spelling, grammar and punctuation. Never overstate a result.
-- Do not edit text that Noah wrote by hand, unless he asks.
-- Use "I" only for something Noah did, decided or recommends, and only if the repository shows it. Otherwise write "we" for a step in the analysis, or name the subject: "the model", "this script".
+- Do not edit text that the owner wrote by hand, unless asked to.
+- Use "I" only for something the owner did, decided or recommends, and only if the repository shows it. Otherwise write "we" for a step in the analysis, or name the subject: "the model", "this script".
 - If this repository has a required template, heading or term, keep it.
 
 ## The Voice
@@ -28,7 +28,7 @@ This guide describes how the owner of this repository, Noah Ruiz, writes. Any AI
 - **Lists of items:** usually no comma before the final "and", as in "commuters, policy makers and urban planners".
 - **Numbers:** use digits, with "around" for rounded figures and the exact value for results. Give the sample size.
 
-## Phrases Noah Uses
+## Phrases the Owner Uses
 
 Use these where they fit. Do not put one in every sentence, and do not open more than one sentence per paragraph with "Additionally" or "Further".
 
@@ -56,12 +56,12 @@ Three originals that show the tone:
 - **User guide:** say what the reader needs, give one worked example with real inputs, explain how to read the output, then list precautions.
 - **Release notes and handoffs:** say what changed, why, and what is still open or untested. Keep the reader's next step easy to find.
 - **Code comments:** short and lowercase, often starting with an "-ing" verb, with no period: `# getting rid of age outliers`. Add the reason if it is not obvious: `# lower limit does not make sense when dealing with wage data`. Follow the file's own convention where it has one.
-- **Commits and pull requests:** Noah's old commit titles are mostly defaults, so there is no strong voice to copy. Write a plain title that starts with a verb, then one or two full sentences on what changed and why.
+- **Commits and pull requests:** The owner's old commit titles are mostly defaults, so there is no strong voice to copy. Write a plain title that starts with a verb, then one or two full sentences on what changed and why.
 - **Profile or personal repository:** may be more casual ("this repo simply contains a mashup of various experiments"). Do not carry this into project docs.
 
-## What Noah Does Not Do
+## What the Owner Does Not Do
 
-In about 22,000 words of his older writing there are no em dashes, no bold openers on bullets and almost no contractions. Avoid these as well:
+In about 22,000 words of older writing by the owner there are no em dashes, no bold openers on bullets and almost no contractions. Avoid these as well:
 
 - Slogans, clever headings and closing lines that repeat the paragraph
 - Clipped fragments, such as "Pick a duration, done."
