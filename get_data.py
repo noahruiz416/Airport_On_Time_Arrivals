@@ -26,7 +26,7 @@ name = next(n for n in archive.namelist() if n.endswith(".csv"))
 flights = pd.read_csv(archive.open(name), usecols=list(COLUMNS)).rename(columns=COLUMNS)
 flights = flights[(flights["ORIGIN_STATE_ABR"] == "NY") | (flights["DEST_STATE_ABR"] == "NY")]
 
-# The two notebooks spell the extension differently, which matters on Linux.
+# the two notebooks spell the extension differently, which matters on Linux
 for path in ("ON_TIME_2.csv", "ON_TIME_2.CSV"):
     flights.to_csv(path, index=False)
 print(f"Saved {len(flights)} flights to ON_TIME_2.csv")

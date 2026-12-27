@@ -78,9 +78,9 @@ The root MSE of 16.57, the 44 cancelled flights out of 10,123 and the sample of 
 The original SAS output is not available, so it is not known where the p value of < 0.0001 for Security Delay came from. It does not fit the other numbers in the report: with an R² of 0.0013, a p value that small needs more than 11,000 flights, and the sample has 3,161. The intercept of that model does have a p value of < 0.0001.
 
 Known limitations:
- - **The regression notebook does not fit the model in the report.** It replaces the 54,088 flights that do not match the filter with rows of zeros instead of removing them, and fits all 57,256 rows. This is why it shows -0.35 + 0.9155x instead of -8.86 + 0.9987x. The table above has the models of the report.
- - **The delay causes are parts of the outcome.** The source only reports them for flights that arrived at least 15 minutes late, and for all 1,305 of those flights the five causes add up exactly to the arrival delay. They explain a delay after it happened and cannot be used to predict one.
- - **Departure delay is only known once the flight has left.** The model estimates the arrival time of a flight that is already late. It does not predict which flights will be delayed.
+ - The regression notebook does not fit the model in the report. It replaces the 54,088 flights that do not match the filter with rows of zeros instead of removing them, and fits all 57,256 rows. Because of this it shows -0.35 + 0.9155x instead of -8.86 + 0.9987x. The table above has the models of the report.
+ - The delay causes are parts of the outcome. The source only reports them for flights that arrived at least 15 minutes late, and for all 1,305 of those flights the five causes add up exactly to the arrival delay. Because of this, they explain a delay after it happened and cannot be used to predict one.
+ - Departure delay is only known once the flight has left. The model estimates the arrival time of a flight that is already late. However, it does not predict which flights will be delayed.
  - The data covers one airport and one month, and the R² values are measured on the same flights that the models were fitted on. With a random 20% of the flights held out, the R² for Departure Delay was 0.894.
  - The report mentions an appendix and a test of Distance. Neither is in this repository.
  - In the Carrier Delay equation, 29.76 is the intercept and not the slope. NAS stands for National Aviation System, not National Air Security.
