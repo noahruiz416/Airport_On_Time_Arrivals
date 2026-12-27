@@ -6,16 +6,25 @@ The current state of this repository, for the next person or agent. AGENTS.md ex
 
 ## State
 
-A finished project from February 2022.
+A finished project from February 2022. The report in the README is kept as written, apart from one marked correction. The README also has run instructions, a table of reproduced results and the known limitations.
 
 ## In progress
 
 | Task | Branch | Who | Where it stands |
 | --- | --- | --- | --- |
-| Check links, installation and stated results, then correct the documentation | `claude/sharp-maxwell-ig09au` | Claude Code | Started 2026-12-27 |
+| None | | | |
 
 ## Next
 
+- Owner: if the SAS code or the appendix still exists, add it, or remove the references to it from the report.
+- Owner: decide whether the regression notebook should be corrected (see the first limitation in the README). It was left unchanged as the original record.
+
 ## Good to know
 
+- `python get_data.py` recreates `ON_TIME_2.csv` from the original source. The file is ignored by Git.
+- The pinned versions need Python 3.9 or 3.10. With seaborn 0.13.2 the fourth cell of the EDA notebook runs for minutes and draws one bar per flight.
+- The Durbin-Watson statistic differs from the saved output (1.867 instead of 1.951) because it depends on the order of the rows. The coefficients do not.
+
 ## Log
+
+**2026-12-27, Claude Code, `claude/sharp-maxwell-ig09au`.** Added `get_data.py`, `requirements.txt`, run instructions, a status section and one marked correction (the p value for Security Delay). Ran the README steps from a clean copy on Python 3.10, and both notebooks on 3.9 and 3.10. Fitted the five models of the report again in Python. Not run: the original SAS code, which is not in the repository.

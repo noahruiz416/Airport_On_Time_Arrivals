@@ -1,5 +1,7 @@
 # Airline On Time Simple Regression Analysis
 
+This is a finished study from February 2022. The report below is kept as it was written, apart from one correction marked in the text. [Status and known limitations](#status-and-known-limitations) lists what was reproduced in December 2026 and what was not, and [How to Run the Notebooks](#how-to-run-the-notebooks) explains how to recreate the data. Later related work: https://github.com/noahruiz416/Airline_On_Time_AZ_Market
+
 
 ## Results Summary 
 Every month thousands of airline flights are cancelled, rescheduled, or delayed, leading to negative sentiment from consumers, potential losses from cancelled flights and in the worse cases a chain reaction of delayed flights across multiple airports. For a consumer this leads to a negative customer experience and for the airlines themselves, can cause a decrease in customer & brand loyalty. This poses the question, what can airlines do to predict flight arrival delays? And from there how can airlines use statistical models and data analytics to mitigate potential loss from large delay times.
@@ -27,7 +29,7 @@ After hypothesizing around the model parameters 5 different regression models we
 y (Arrival Delay)=  29.76 + 0.86 (Carrier Delay)
 
 Though the slope, 29.76 is hard to interpret, we can see that for each additional minute of carrier delay arrival delay is expected to increase by 0.86 minutes.
-Next, I evaluated “Late Aircraft Delay”, “NAS Delay” and “Security Delay” as possible model parameters for predicting “Arrival Delay”. All three of these parameters performed very poorly when compared to “Carrier Delay” and “Departure Delay”, so I will keep my analysis brief and explain why I did not consider these variables when choosing a parameter of best fit. All three of these models were able to past our hypothesis test and we were able to reject the null hypothesis, with p values of < 0.0001 being reported across all three variables. Additionally, each parameter estimate reported a p value < 0.0001, showing that there is a statistically significant relationship between “NAS Delay”, “Security Delay” and “Late Aircraft Delay”, when each variable is evaluated individually as a model parameter. The equations for each respective model will be listed in the appendix below and can be referenced if need be. After testing for significance, each model was tested by looking at the coefficient of determination, to check if the given parameter (“NAS Delay, Security Delay, Late Aircraft Delay”) is able to explain variation in our explanatory variable “Arrival Delay”. All three of the variables were not able to explain enough variation in “Arrival Delay”, with the following table showing a brief summary of each of the coefficient of determinations for “NAS Delay, Security Delay, Late Aircraft Delay”.
+Next, I evaluated “Late Aircraft Delay”, “NAS Delay” and “Security Delay” as possible model parameters for predicting “Arrival Delay”. All three of these parameters performed very poorly when compared to “Carrier Delay” and “Departure Delay”, so I will keep my analysis brief and explain why I did not consider these variables when choosing a parameter of best fit. All three of these models were able to past our hypothesis test and we were able to reject the null hypothesis, with p values of < 0.0001 being reported across all three variables. (Correction, December 2026: this holds for “NAS Delay” and “Late Aircraft Delay”, but the p value for “Security Delay” is 0.197, so the null hypothesis cannot be rejected for it.) Additionally, each parameter estimate reported a p value < 0.0001, showing that there is a statistically significant relationship between “NAS Delay”, “Security Delay” and “Late Aircraft Delay”, when each variable is evaluated individually as a model parameter. The equations for each respective model will be listed in the appendix below and can be referenced if need be. After testing for significance, each model was tested by looking at the coefficient of determination, to check if the given parameter (“NAS Delay, Security Delay, Late Aircraft Delay”) is able to explain variation in our explanatory variable “Arrival Delay”. All three of the variables were not able to explain enough variation in “Arrival Delay”, with the following table showing a brief summary of each of the coefficient of determinations for “NAS Delay, Security Delay, Late Aircraft Delay”.
 
 Model Parameter 	Coefficient Of Determination 	Percentage Form
 NAS Delay	0.0436	4.36%
@@ -47,3 +49,36 @@ When compared to our other regression equations this equation above is much easi
 Through the in-depth analysis of multiple variables regarding flight delay times, we were able to systematically determine the best variable for determining “Arrival Delay” times. We conclude that “Departure Delay” is the best explanatory variable for a simple regression model that predicts “Arrival Delay”. In a practical sense, if an airline is given a “Departure Delay” time for a given flight, they could use a model similar to the one proposed to predict the “Arrival Delay” for a given flight, assuming they create a model based off the airline’s origin airport.
 
 However, there are still several unknowns that will need more time to fully explore and understand. First as a model itself a high amount of variation is still unexplained by “Departure Delay”, with a high coefficient of variation confirming this assumption. Though it may not work, I suggest in the future a multivariable regression model be constructed to account for unexplained variation within the model. Additionally, the sample size for our analysis is very small with only 3161 flights from JFK airport being used to create the regression model. When compared to the millions of flights that occur yearly, it becomes obvious that more data be collected to create an accurate regression model. I suggest a government API be leveraged allowing us to pull data from more airports across the nation and at a larger time interval. Though it will take a longer time to process, utilizing cloud resources such as google collab or AWS will make this possible. Both a larger sample size and a multivariable model will allow us to create a more robust model to accurately predict “Arrival Delays”.
+
+## How to Run the Notebooks
+The data file, `ON_TIME_2.csv`, is not stored in this repository. `get_data.py` recreates it from the Bureau of Transportation Statistics (a download of about 28 MB). These steps were run with Python 3.9 and 3.10. Seaborn 0.13.2 draws the cancelled flights chart incorrectly, so the versions in `requirements.txt` are pinned.
+```bash
+python3.10 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+python get_data.py
+jupyter notebook
+```
+
+## Status and known limitations
+Checked on December 27, 2026 with the recreated data. It has 57,256 flights that departed from or arrived in New York State in November 2021, which is the same number as in the original notebook. Both notebooks run without errors and give the same coefficients, R² and variance inflation factors that are saved in them.
+
+The SAS code for the report is not in this repository, so its models were fitted again in Python on the JFK flights with a departure delay greater than 0:
+
+| Model for Arrival Delay | Flights | R² reported | R² measured | Equation measured | p value |
+|---|---|---|---|---|---|
+| Departure Delay | 3,161 | 0.9013 | 0.9013 | -8.86 + 0.9987x | < 0.0001 |
+| Carrier Delay | 1,305 | around 0.60 | 0.6005 | 29.76 + 0.8554x | < 0.0001 |
+| Late Aircraft Delay | 1,305 | 0.1571 | 0.1577 | 49.31 + 0.7163x | < 0.0001 |
+| NAS Delay | 1,305 | 0.0436 | 0.0436 | 54.64 + 0.6291x | < 0.0001 |
+| Security Delay | 1,305 | 0.0013 | 0.0013 | 59.78 + 0.4496x | 0.197 |
+
+The root MSE of 16.57, the 44 cancelled flights out of 10,123 and the sample of 3,161 flights also match. The report has a slope of 0.9998 for Departure Delay where 0.9987 was measured, and a correlation of 0.94 where 0.949 was measured.
+
+Known limitations:
+ - **The regression notebook does not fit the model in the report.** It replaces the 54,088 flights that do not match the filter with rows of zeros instead of removing them, and fits all 57,256 rows. This is why it shows -0.35 + 0.9155x instead of -8.86 + 0.9987x. Use the table above, not the notebook output.
+ - **The delay causes are parts of the outcome.** The source only reports them for flights that arrived at least 15 minutes late, and for all 1,305 of those flights the five causes add up exactly to the arrival delay. They explain a delay after it happened and cannot be used to predict one.
+ - **Departure delay is only known once the flight has left.** The model estimates the arrival time of a flight that is already late. It does not predict which flights will be delayed.
+ - The data covers one airport and one month, and the R² values are measured on the same flights that the models were fitted on. With a random 20% of the flights held out, the R² for Departure Delay was 0.894.
+ - The report mentions an appendix and a test of Distance. Neither is in this repository.
+ - In the Carrier Delay equation, 29.76 is the intercept and not the slope. NAS stands for National Aviation System, not National Air Security.
