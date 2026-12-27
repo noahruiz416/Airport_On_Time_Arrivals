@@ -27,4 +27,6 @@ A finished project from February 2022. The report in the README is kept as writt
 
 ## Log
 
+**2026-12-27, Claude Code, `claude/sharp-maxwell-ig09au`.** Independent review. Fitted the models again with separate code and all numbers in the table matched. The correction for Security Delay now says that it comes from a new fit, and the status section explains why the reported p value does not fit the reported R². Tried other samples (all of New York, JFK arrivals, blank causes as 0): none gives both an R² of 0.0013 and a p value below 0.0001. Ran the README steps and both notebooks on Python 3.10, and the regression notebook on 3.9. Not run: the original SAS code, which is not in the repository.
+
 **2026-12-27, Claude Code, `claude/sharp-maxwell-ig09au`.** Added `get_data.py`, `requirements.txt`, run instructions, a status section and one marked correction (the p value for Security Delay). Ran the README steps from a clean copy on Python 3.10, and both notebooks on 3.9 and 3.10. Fitted the five models of the report again in Python. Not run: the original SAS code, which is not in the repository.
